@@ -1,14 +1,19 @@
+// Import CSS file
 import "./styles.css";
+
+// Import tab JS files
 import loadHome from "./home";
 import loadMenu from "./menu";
 import loadAbout from "./about";
 import loadContact from "./contact";
 
+// Function to clear the content of the content container
 function clearContent() {
   const content = document.querySelector("#content");
   content.innerHTML = "";
 }
 
+// Function that sets the active tab on the page
 function setActiveTab(buttonId) {
   const buttons = document.querySelectorAll("nav button");
   buttons.forEach((button) => button.classList.remove("active"));
@@ -19,6 +24,7 @@ function setActiveTab(buttonId) {
   }
 }
 
+// Function that adds event listeners to the tab buttons
 function initialiseNavigationEvents() {
   document.querySelector("#home-button").addEventListener("click", () => {
     clearContent();
@@ -45,6 +51,7 @@ function initialiseNavigationEvents() {
   });
 }
 
+// Event listener that sets the initial state when the DOM has loaded
 document.addEventListener("DOMContentLoaded", () => {
   loadHome();
   setActiveTab("#home-button");
