@@ -11,6 +11,9 @@ module.exports = {
   },
   devtool: "eval-source-map",
   devServer: {
+    static: "./dist",
+    hot: true,
+    open: true,
     watchFiles: ["./src/template.html"],
   },
   plugins: [
