@@ -1,104 +1,106 @@
+import { menuCategories } from "./menuData.js";
+
 export default function loadMenu() {
-  // Get content container ID
   const content = document.querySelector("#content");
 
-  // Create section for menu tab
   const menuSection = document.createElement("div");
   menuSection.classList.add("menu");
 
-  // Create heading for menu tab
   const heading = document.createElement("h2");
   heading.textContent = "Our Menu";
-
-  // Create necessary table elements for the menu list
-  const table = document.createElement("table");
-  const thead = document.createElement("thead");
-  const headRow = document.createElement("tr");
-
-  // variables storing the table headings and menu items
-  const headers = ["Item", "Description", "Price"];
-  const menuItems = [
-    {
-      name: "Item",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas rutrum quis felis eu tempor.",
-      price: "£12.99",
-    },
-    {
-      name: "Item",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas rutrum quis felis eu tempor.",
-      price: "£11.99",
-    },
-    {
-      name: "Item",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas rutrum quis felis eu tempor.",
-      price: "£8.99",
-    },
-    {
-      name: "Item",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas rutrum quis felis eu tempor.",
-      price: "£15.49",
-    },
-    {
-      name: "Item",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas rutrum quis felis eu tempor.",
-      price: "£7.99",
-    },
-    {
-      name: "Item",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas rutrum quis felis eu tempor.",
-      price: "£2.99",
-    },
-  ];
-
-  // Loop that creates th elements for each title in headers array
-  headers.forEach((title) => {
-    const th = document.createElement("th");
-    th.textContent = title;
-    headRow.appendChild(th);
-  });
-
-  // Append heading row to the thead, then append thead to the table
-  thead.appendChild(headRow);
-  table.appendChild(thead);
-
-  // Create tbody element for the table
-  const tbody = document.createElement("tbody");
-
-  // Loop that creates a row for each object in the menuItems array, and gives each value a td (cell)
-  menuItems.forEach((item) => {
-    const row = document.createElement("tr");
-
-    const nameCell = document.createElement("td");
-    nameCell.textContent = item.name;
-
-    const descriptionCell = document.createElement("td");
-    descriptionCell.textContent = item.description;
-
-    const priceCell = document.createElement("td");
-    priceCell.textContent = item.price;
-
-    // Append all cells to the row
-    row.appendChild(nameCell);
-    row.appendChild(descriptionCell);
-    row.appendChild(priceCell);
-
-    // Append the row the body of the table
-    tbody.appendChild(row);
-  });
-
-  // Append the table body to the table
-  table.appendChild(tbody);
-
-  // Append the heading and table to the menu section
   menuSection.appendChild(heading);
-  menuSection.appendChild(table);
 
-  // Append the menu section to the content container
+  // Loop through each category
+  for (const [categoryName, categoryData] of Object.entries(menuCategories)) {
+    const categoryDiv = document.createElement("div");
+    categoryDiv.classList.add("menu-category");
+
+    // Category Title
+    const title = document.createElement("h3");
+    title.textContent = categoryName;
+    categoryDiv.appendChild(title);
+
+    // Category Description
+    if (categoryData.description) {
+      const subtitle = document.createElement("p");
+      subtitle.classList.add("menu-subtitle");
+      subtitle.textContent = categoryData.description;
+      categoryDiv.appendChild(subtitle);
+    }
+
+    // Create table
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+
+    // Determine price headers
+    const firstItem = categoryData.items[0];
+    const priceKeys = firstItem.prices
+      ? Object.keys(firstItem.prices)
+      : ["Price"];
+
+    // Add two empty <th> for ID and Name+Desc columns (no headers for those)
+    const emptyTh1 = document.createElement("th");
+    emptyTh1.textContent = ""; // for ID column
+    headRow.appendChild(emptyTh1);
+
+    const emptyTh2 = document.createElement("th");
+    emptyTh2.textContent = ""; // for Name + Description column
+    headRow.appendChild(emptyTh2);
+
+    // Now add the price headers (7, 10, 12, etc)
+    priceKeys.forEach((header) => {
+      const th = document.createElement("th");
+      th.textContent = header;
+      headRow.appendChild(th);
+    });
+
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    // Item rows
+    categoryData.items.forEach((item) => {
+      const row = document.createElement("tr");
+
+      // ID
+      const idCell = document.createElement("td");
+      idCell.textContent = item.id;
+      row.appendChild(idCell);
+
+      // Name + Description in same cell
+      const nameCell = document.createElement("td");
+      nameCell.innerHTML = item.name;
+      if (item.description) {
+        const descSpan = document.createElement("span");
+        descSpan.textContent = ` ${item.description}`;
+        descSpan.classList.add("item-description");
+        nameCell.appendChild(descSpan);
+      }
+      row.appendChild(nameCell);
+
+      // Prices
+      if (item.prices) {
+        for (const size of priceKeys) {
+          const priceCell = document.createElement("td");
+          priceCell.textContent = item.prices[size] || "-";
+          row.appendChild(priceCell);
+        }
+      } else {
+        const priceCell = document.createElement("td");
+        priceCell.colSpan = priceKeys.length;
+        priceCell.textContent = item.price || "-";
+        row.appendChild(priceCell);
+      }
+
+      tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    categoryDiv.appendChild(table);
+    menuSection.appendChild(categoryDiv);
+  }
+
   content.appendChild(menuSection);
 }
