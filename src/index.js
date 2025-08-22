@@ -4,7 +4,6 @@ import "./styles.css";
 // Import tab JS files
 import loadHome from "./home";
 import loadMenu from "./menu";
-import loadAbout from "./about";
 import loadContact from "./contact";
 
 // Function to clear the content of the content container
@@ -36,12 +35,6 @@ function initialiseNavigationEvents() {
     clearContent();
     loadMenu();
     setActiveTab("#menu-button");
-  });
-
-  document.querySelector("#about-button").addEventListener("click", () => {
-    clearContent();
-    loadAbout();
-    setActiveTab("#about-button");
   });
 
   document.querySelector("#contact-button").addEventListener("click", () => {
