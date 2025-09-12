@@ -37,7 +37,7 @@ export default function loadHome() {
   const blurb = document.createElement("div");
 
   const blurbtitle = document.createElement("h2");
-  blurbtitle.textContent = "Welcome to Ciao Bella...";
+  blurbtitle.textContent = "Welcome to Ciao Bella!";
 
   const blurbdescription = document.createElement("p");
   blurbdescription.textContent =
