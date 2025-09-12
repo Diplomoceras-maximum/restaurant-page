@@ -55,7 +55,6 @@ export default function loadHome() {
   blurb.appendChild(blurbQuote);
 
   // Create information section
-
   const informationSection = document.createElement("div");
   informationSection.classList.add("info-section-home");
 

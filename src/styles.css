@@ -468,6 +468,115 @@ thead th:nth-child(n + 3) {
   background-color: var(--accent-orange);
 }
 
+/* Contact Page Styling */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  /* width: 80%; */
+  margin: 0 auto;
+  font-family: var(--p-font);
+  align-items: center;
+  text-align: center;
+}
+
+.contact h2 {
+  position: relative;
+  margin: 1.5rem auto 3rem auto;
+  font-family: var(--h1-font);
+  font-size: 3rem;
+  color: var(--h1-colour);
+  font-weight: 400;
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.3), 0 0 16px rgba(0, 0, 0, 0.2);
+}
+
+.contact h2::before {
+  position: absolute;
+  content: "Contact Us";
+  top: 0;
+  left: 0;
+  z-index: -1;
+  -webkit-text-stroke: 8px black;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 3rem auto;
+  border: 8px solid var(--accent-green);
+  border-radius: 1rem;
+}
+
+.map-image {
+  width: 100%;
+  display: block;
+  border: 8px solid var(--accent-purple);
+}
+
+.map-pin {
+  position: absolute;
+  top: 45%;
+  left: 43%;
+  width: 20px;
+  height: 20px;
+  background-color: var(--accent-red);
+  border: 3px solid var(--p-colour);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -100%);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.map-slogan {
+  position: absolute;
+  text-align: right;
+  top: 0%;
+  left: 0%;
+  rotate: -20deg;
+}
+
+.map-slogan p:first-of-type {
+  position: relative;
+  font-family: var(--h1-font);
+  font-size: 6rem;
+  color: var(--accent-red);
+  font-weight: 400;
+  text-shadow: 0 0 32px rgba(0, 0, 0, 0.3), 0 0 32px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.map-slogan p:first-of-type::before {
+  position: absolute;
+  content: "Find us";
+  top: 0;
+  left: 0;
+  z-index: -1;
+  -webkit-text-stroke: 12px black;
+}
+
+.map-slogan p:last-of-type {
+  position: relative;
+  font-family: var(--h1-font);
+  font-size: 6rem;
+  color: var(--accent-yellow);
+  font-weight: 400;
+  text-shadow: 0 0 32px rgba(0, 0, 0, 0.3), 0 0 32px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  margin-top: -2rem;
+  margin-right: -2rem;
+}
+
+.map-slogan p:last-of-type::before {
+  position: absolute;
+  content: "here!";
+  top: 0;
+  right: 0;
+  z-index: -1;
+  -webkit-text-stroke: 12px black;
+}
+
 /* Footer styling */
 
 footer {
