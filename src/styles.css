@@ -205,6 +205,36 @@ h1::before {
   font-weight: bold;
 }
 
+.info-section-home {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.contact-info-small {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.phone-number-home {
+  font-size: 6rem;
+  font-weight: bold;
+  font-family: var(--p-font);
+  color: var(--accent-green);
+  margin: -1rem auto;
+}
+
+.address-home {
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-family: var(--p-font);
+  background-color: var(--accent-yellow);
+  padding: 0.5rem;
+}
+
 .opening-hours {
   background-color: var(--main-colour);
   border: 2px solid var(--p-colour);

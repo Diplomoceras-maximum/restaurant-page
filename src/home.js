@@ -54,6 +54,23 @@ export default function loadHome() {
   blurb.appendChild(blurbDescription);
   blurb.appendChild(blurbQuote);
 
+  // Create information section
+
+  const informationSection = document.createElement("div");
+  informationSection.classList.add("info-section-home");
+
+  // Create small contact info section
+  const contactInfoBox = document.createElement("div");
+  contactInfoBox.classList.add("contact-info-small");
+
+  const phoneNumber = document.createElement("p");
+  phoneNumber.textContent = "01137 654321";
+  phoneNumber.classList.add("phone-number-home");
+  const addressLine = document.createElement("p");
+  addressLine.textContent =
+    "Unit 7, Mozzarella Enterprise, Cruststone Road, Saucebury, P1Z ZA1";
+  addressLine.classList.add("address-home");
+
   // Create opening hours section for home tab
   const openingHours = document.createElement("div");
   openingHours.classList.add("opening-hours");
@@ -84,6 +101,8 @@ export default function loadHome() {
   const weekendTimes = document.createElement("p");
   weekendTimes.textContent = "4PM UNTIL MIDNIGHT";
 
+  contactInfoBox.appendChild(phoneNumber);
+  contactInfoBox.appendChild(addressLine);
   hoursTitleBox.appendChild(openTitle);
   hoursTitleBox.appendChild(daysTitle);
   hoursTitleBox.appendChild(weekTitle);
@@ -96,12 +115,15 @@ export default function loadHome() {
   openingHours.appendChild(hoursTitleBox);
   openingHours.appendChild(hoursDateBox);
 
+  informationSection.appendChild(contactInfoBox);
+  informationSection.appendChild(openingHours);
+
   // Append home tab content to the home section
   homeSection.appendChild(heading);
   homeSection.appendChild(description);
   homeSection.appendChild(heroImage);
   homeSection.appendChild(blurb);
-  homeSection.appendChild(openingHours);
+  homeSection.appendChild(informationSection);
 
   // Append home tab to the content container
   content.appendChild(homeSection);
