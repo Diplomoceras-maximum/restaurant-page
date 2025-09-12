@@ -457,3 +457,41 @@ thead th:nth-child(n + 3) {
 .menu-category:last-of-type table td:nth-child(3) {
   background-color: var(--accent-orange);
 }
+
+/* Footer styling */
+
+footer {
+  background-color: var(--main-colour);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  color: var(--accent-yellow);
+  font-family: var(--accent-font);
+}
+
+footer div {
+  font-size: 0.75rem;
+}
+
+footer div:last-of-type {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  color: var(--accent-yellow);
+}
+
+footer a {
+  color: var(--p-colour);
+  text-decoration: none;
+  font-size: 0.75rem;
+}
+
+footer small {
+  font-size: 0.75rem;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
