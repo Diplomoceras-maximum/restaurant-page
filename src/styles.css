@@ -147,6 +147,55 @@ h1::before {
   vertical-align: middle;
 }
 
+.hero-image {
+  margin-top: 3rem;
+  width: 70%;
+  mask-image: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 1) 50%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 1) 25%,
+      rgba(0, 0, 0, 1) 75%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 1) 60%,
+      rgba(0, 0, 0, 0) 80%
+    );
+  mask-composite: intersect;
+  mask-repeat: no-repeat;
+  z-index: -1;
+}
+
+.blurb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -6rem;
+  margin-bottom: 3rem;
+  padding: 0.5rem 1rem;
+  width: 60%;
+  background-color: rgba(255, 255, 255, 0.7);
+  font-family: var(--accent-font);
+  border-radius: 1rem;
+  border: none;
+}
+
+.blurb h2 {
+  font-size: 1.5rem;
+  color: var(--accent-red);
+}
+
+.blurb p:nth-of-type(2) {
+  color: var(--accent-red);
+  font-weight: bold;
+}
+
 /* Menu Styling */
 
 .menu {
