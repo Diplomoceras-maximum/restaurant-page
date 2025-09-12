@@ -122,6 +122,7 @@ export default function loadContact() {
   nameInput.type = "text";
   nameInput.id = "name";
   nameInput.name = "name";
+  nameInput.autocomplete = "off";
   nameInput.required = true;
 
   const emailLabel = document.createElement("label");
@@ -131,6 +132,7 @@ export default function loadContact() {
   emailInput.type = "email";
   emailInput.id = "email";
   emailInput.name = "email";
+  emailInput.autocomplete = "off";
   emailInput.required = true;
 
   const messageLabel = document.createElement("label");
@@ -140,6 +142,7 @@ export default function loadContact() {
   messageInput.id = "message";
   messageInput.name = "message";
   messageInput.rows = "5";
+  messageInput.autocomplete = "off";
   messageInput.required = true;
 
   const submitButton = document.createElement("button");
