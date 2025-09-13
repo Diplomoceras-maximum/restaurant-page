@@ -45,7 +45,7 @@ export const menuCategories = {
       {
         id: 5,
         name: "Katanya",
-        description: "smoky bacon, spicy beef & mushrooms",
+        description: "bacon, spicy beef & mushrooms",
         prices: {
           "7in": "7.49",
           "10in": "9.49",
